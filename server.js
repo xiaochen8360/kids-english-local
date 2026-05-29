@@ -134,7 +134,7 @@ app.post("/api/cards/import", async (req, res, next) => {
 app.post("/api/image-model/test", async (req, res) => {
   res.json({
     ok: true,
-    message: "接口位已预留。售卖版默认不调用外部模型，宝妈填入自己的模型配置后可由 Trae 继续扩展生成图片逻辑。",
+    message: "接口位已预留。当前版本默认不调用外部模型，可由 Trae 继续扩展生成图片逻辑。",
     received: {
       provider: req.body.provider || "",
       apiBaseUrl: req.body.apiBaseUrl || "",

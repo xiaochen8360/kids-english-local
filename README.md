@@ -119,14 +119,11 @@ kids-english-local/
   TRAE-资料转换提示词.md
 ```
 
-### 合规提醒
+### 注意事项
 
-如果你要基于本项目做商业产品，请注意：
-
-- 不要内置未经授权的教材、扫描页、出版社音频或图片
-- 默认不要收集、上传孩子的姓名、照片、声音或学习记录
-- 不要把自己的 API Key 写进公开仓库或售卖包
-- 正式售卖前请阅读 [法律与合规风险清单.md](./法律与合规风险清单.md)
+- 不要把自己的 API Key 写进公开仓库
+- 默认不要上传孩子的姓名、照片、声音或学习记录
+- 示例课程只用于演示，建议使用自己整理或有权使用的学习资料
 
 ---
 
@@ -226,14 +223,11 @@ POST /api/image-model/test
 
 `/api/image-model/test` is a placeholder for future image generation integrations. The current version does not call external image APIs by default.
 
-### Notes For Commercial Use
+### Notes
 
-If you build a commercial product based on this project:
-
-- Do not bundle copyrighted textbook scans, publisher audio, or unauthorized images
-- Avoid collecting or uploading children's names, photos, voices, or learning records by default
 - Do not commit your own API keys
-- Read [法律与合规风险清单.md](./法律与合规风险清单.md) before selling a derived product
+- Do not upload children's names, photos, voices, or learning records by default
+- The sample course is for demonstration only; use materials you created or have the right to use
 
 ## License
 
