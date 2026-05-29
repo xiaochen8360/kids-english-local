@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>星星英语乐园</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <section>
+          <p class="eyebrow">Local English Garden</p>
+          <h1 id="productName">星星英语乐园</h1>
+          <p class="subtitle">点一点、听一听、玩着把单词记住。</p>
+        </section>
+        <section class="scoreboard" aria-label="学习进度">
+          <div><strong id="stars">0</strong><span>星星</span></div>
+          <div><strong id="streak">0</strong><span>连对</span></div>
+          <button class="mom-button" id="settingsButton" type="button">添加课程</button>
+        </section>
+      </header>
+
+      <section class="hero-board">
+        <div>
+          <p id="courseTheme" class="course-pill">动物与水果乐园</p>
+          <h2 id="courseName">默认课程</h2>
+          <p class="hero-copy">今天先完成 5 张卡片，再去闯关拿奖励。</p>
+        </div>
+        <div class="mission-card">
+          <span>今日任务</span>
+          <strong id="todayCount">0 / 5</strong>
+          <small>每学会一张卡片就点亮一颗星。</small>
+        </div>
+      </section>
+
+      <nav class="mode-tabs" aria-label="学习模式">
+        <button class="mode-tab active" data-mode="cards" type="button">单词乐园</button>
+        <button class="mode-tab" data-mode="choice" type="button">听音闯关</button>
+        <button class="mode-tab" data-mode="spell" type="button">拼写游戏</button>
+      </nav>
+
+      <section class="view active" id="cardsView">
+        <div class="section-title">
+          <h2>单词卡片</h2>
+          <p>点击卡片听发音，翻到背面看例句。</p>
+        </div>
+        <div class="cards-grid" id="cardsGrid"></div>
+      </section>
+
+      <section class="view" id="choiceView">
+        <div class="game-panel">
+          <p class="round-label" id="choiceRound">第 1 题</p>
+          <h2>听声音，找卡片</h2>
+          <button class="listen-button" id="choiceListen" type="button">🔊</button>
+          <div class="choice-grid" id="choiceGrid"></div>
+          <p class="feedback" id="choiceFeedback"></p>
+        </div>
+      </section>
+
+      <section class="view" id="spellView">
+        <div class="game-panel">
+          <p class="round-label" id="spellRound">第 1 题</p>
+          <h2>听声音，拼单词</h2>
+          <button class="listen-button" id="spellListen" type="button">🔊</button>
+          <div class="spell-answer" id="spellAnswer"></div>
+          <div class="letters" id="letters"></div>
+          <div class="game-actions">
+            <button class="secondary-button" id="clearSpell" type="button">重来</button>
+            <button class="primary-button" id="checkSpell" type="button">提交</button>
+          </div>
+          <p class="feedback" id="spellFeedback"></p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="settings-drawer" id="settingsDrawer" aria-hidden="true">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <div>
+            <p class="eyebrow">For Mom</p>
+            <h2>添加课程</h2>
+          </div>
+          <button class="icon-button" id="closeSettings" type="button" title="关闭">✕</button>
+        </div>
+
+        <div class="mom-guide">
+          <strong>只需要 2 步</strong>
+          <span>1. 让 Trae 把课本资料转成课程内容。</span>
+          <span>2. 粘贴到下面，点击“导入并启用”。</span>
+        </div>
+
+        <div class="import-box">
+          <h3>当前课程</h3>
+          <p>孩子现在学习这套内容。</p>
+          <select id="courseSelect"></select>
+        </div>
+
+        <div class="import-box">
+          <h3>粘贴新课程</h3>
+          <p>把 Trae 转好的内容粘贴进来。不懂格式也没关系，教程里有一句话提示词。</p>
+          <textarea id="courseJson" spellcheck="false" placeholder='把 Trae 输出的课程内容粘贴到这里，例如：
+{
+  "name": "三年级 Unit 1",
+  "theme": "Hello",
+  "cards": [
+    { "word": "hello", "meaning": "你好", "emoji": "👋" }
+  ]
+}'></textarea>
+          <button class="primary-button" id="importCourse" type="button">导入并启用</button>
+        </div>
+
+        <details class="advanced-settings">
+          <summary>高级设置</summary>
+          <div class="import-box">
+            <h3>产品名称</h3>
+            <label>
+              显示名称
+              <input id="settingProductName" type="text" placeholder="星星英语乐园" />
+            </label>
+            <button class="secondary-button" id="saveSettings" type="button">保存高级设置</button>
+          </div>
+
+          <div class="import-box">
+            <h3>图片模型 API 配置</h3>
+            <p>给后续升级预留。普通用户不用填写。</p>
+            <label>服务商<input id="imageProvider" type="text" placeholder="OpenAI / 通义 / 豆包..." /></label>
+            <label>API Base URL<input id="imageApiBaseUrl" type="text" placeholder="https://..." /></label>
+            <label>API Key<input id="imageApiKey" type="password" placeholder="sk-..." /></label>
+            <label>模型名<input id="imageModel" type="text" placeholder="gpt-image-1 / ..." /></label>
+            <label>提示词模板<textarea id="imagePromptTemplate" rows="3"></textarea></label>
+          </div>
+        </details>
+      </div>
+    </aside>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

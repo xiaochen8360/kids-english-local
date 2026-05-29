@@ -1,0 +1,21 @@
+{
+  "name": "kids-english-local",
+  "version": "1.0.0",
+  "description": "Local one-click English review app for kids.",
+  "main": "server.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaochen8360/kids-english-local.git"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

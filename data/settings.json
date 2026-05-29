@@ -1,0 +1,11 @@
+{
+  "activeCourseId": "default",
+  "productName": "星星英语乐园",
+  "imageModel": {
+    "provider": "",
+    "apiBaseUrl": "",
+    "apiKey": "",
+    "model": "",
+    "promptTemplate": "为儿童英语单词卡生成一张明亮可爱的扁平插画，单词：{{word}}，中文：{{meaning}}。"
+  }
+}

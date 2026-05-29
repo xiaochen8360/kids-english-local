@@ -1,0 +1,117 @@
+[
+  {
+    "id": "default",
+    "name": "默认课程",
+    "theme": "动物与水果乐园",
+    "cards": [
+      {
+        "id": "apple",
+        "word": "apple",
+        "phonetic": "/ˈæpl/",
+        "meaning": "苹果",
+        "emoji": "🍎",
+        "sceneEmoji": "😋🍎",
+        "example": "I eat an apple."
+      },
+      {
+        "id": "banana",
+        "word": "banana",
+        "phonetic": "/bəˈnænə/",
+        "meaning": "香蕉",
+        "emoji": "🍌",
+        "sceneEmoji": "🌞🍌",
+        "example": "The banana is yellow."
+      },
+      {
+        "id": "cat",
+        "word": "cat",
+        "phonetic": "/kæt/",
+        "meaning": "猫",
+        "emoji": "🐱",
+        "sceneEmoji": "🥰🐱",
+        "example": "The cat is cute."
+      },
+      {
+        "id": "dog",
+        "word": "dog",
+        "phonetic": "/dɔːɡ/",
+        "meaning": "狗",
+        "emoji": "🐶",
+        "sceneEmoji": "🏃🐶",
+        "example": "The dog can run."
+      },
+      {
+        "id": "elephant",
+        "word": "elephant",
+        "phonetic": "/ˈelɪfənt/",
+        "meaning": "大象",
+        "emoji": "🐘",
+        "sceneEmoji": "🌳🐘",
+        "example": "The elephant is big."
+      },
+      {
+        "id": "fish",
+        "word": "fish",
+        "phonetic": "/fɪʃ/",
+        "meaning": "鱼",
+        "emoji": "🐟",
+        "sceneEmoji": "🌊🐟",
+        "example": "A fish swims."
+      },
+      {
+        "id": "guitar",
+        "word": "guitar",
+        "phonetic": "/ɡɪˈtɑːr/",
+        "meaning": "吉他",
+        "emoji": "🎸",
+        "sceneEmoji": "🎵🎸",
+        "example": "I play the guitar."
+      },
+      {
+        "id": "happy",
+        "word": "happy",
+        "phonetic": "/ˈhæpi/",
+        "meaning": "快乐的",
+        "emoji": "😊",
+        "sceneEmoji": "☀️😊",
+        "example": "I am happy today."
+      },
+      {
+        "id": "ice-cream",
+        "word": "ice cream",
+        "phonetic": "/ˈaɪs kriːm/",
+        "meaning": "冰淇淋",
+        "emoji": "🍦",
+        "sceneEmoji": "😋🍦",
+        "example": "I like ice cream."
+      },
+      {
+        "id": "juice",
+        "word": "juice",
+        "phonetic": "/dʒuːs/",
+        "meaning": "果汁",
+        "emoji": "🧃",
+        "sceneEmoji": "🥤🧃",
+        "example": "I drink juice."
+      },
+      {
+        "id": "kitchen",
+        "word": "kitchen",
+        "phonetic": "/ˈkɪtʃɪn/",
+        "meaning": "厨房",
+        "emoji": "🍳",
+        "sceneEmoji": "👩‍🍳🍳",
+        "example": "Mom is in the kitchen."
+      },
+      {
+        "id": "lion",
+        "word": "lion",
+        "phonetic": "/ˈlaɪən/",
+        "meaning": "狮子",
+        "emoji": "🦁",
+        "sceneEmoji": "💪🦁",
+        "example": "The lion is strong."
+      }
+    ]
+  }
+]
