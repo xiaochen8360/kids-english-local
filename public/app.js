@@ -50,7 +50,10 @@ function saveProgress() {
 function renderStats() {
   $("#stars").textContent = state.stars;
   $("#streak").textContent = state.streak;
-  $("#todayCount").textContent = `${Math.min(state.learned.size, 5)} / 5`;
+  const learnedToday = Math.min(state.learned.size, 5);
+  $("#todayCount").textContent = `${learnedToday} / 5`;
+  $("#progressFill").style.width = `${Math.min(learnedToday / 5, 1) * 100}%`;
+  $("#missionHint").textContent = learnedToday >= 5 ? "今日任务完成，可以去闯关复习啦！" : `再点亮 ${5 - learnedToday} 颗星就完成今日任务。`;
 }
 
 function renderHeader() {
@@ -78,14 +81,16 @@ function cardScene(card) {
 }
 
 function renderCards() {
-  $("#cardsGrid").innerHTML = state.cards.map((card) => `
-    <article class="word-card" data-id="${card.id}">
+  $("#cardCount").textContent = state.cards.length;
+  $("#cardsGrid").innerHTML = state.cards.map((card, index) => `
+    <article class="word-card card-theme-${(index % 4) + 1}" data-id="${card.id}">
       <div class="word-card-inner">
         <div class="card-face card-front">
+          <span class="card-index">#${String(index + 1).padStart(2, "0")}</span>
           ${cardFace(card)}
           <div class="card-tools">
-            <button class="tiny-button speak-card" data-word="${card.word}" type="button">🔊</button>
-            <button class="tiny-button learned-card" data-id="${card.id}" type="button">⭐</button>
+            <button class="tiny-button speak-card" data-word="${card.word}" type="button" aria-label="播放 ${card.word} 的发音">🔊</button>
+            <button class="tiny-button learned-card" data-id="${card.id}" type="button" aria-label="标记 ${card.word} 已学会">⭐</button>
           </div>
         </div>
         <div class="card-face card-back">
@@ -95,7 +100,7 @@ function renderCards() {
             <span class="meaning">${card.meaning}</span>
             <p class="card-example">${card.example || "Tap the sound and read it aloud."}</p>
           </div>
-          <button class="tiny-button speak-card back-sound" data-word="${card.word}" type="button">🔊</button>
+          <button class="tiny-button speak-card back-sound" data-word="${card.word}" type="button" aria-label="再次播放 ${card.word} 的发音">🔊</button>
         </div>
       </div>
     </article>
@@ -117,6 +122,7 @@ function nextChoice() {
     <button class="choice-card" data-id="${card.id}" type="button">
       <span class="emoji">${card.emoji || "⭐"}</span>
       <strong>${card.meaning}</strong>
+      <span>${card.word}</span>
       <small>${card.word.length} 个字母</small>
     </button>
   `).join("");

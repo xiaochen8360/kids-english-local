@@ -9,10 +9,10 @@
   <body>
     <main class="app-shell">
       <header class="topbar">
-        <section>
+        <section class="brand-lockup">
           <p class="eyebrow">Local English Garden</p>
           <h1 id="productName">星星英语乐园</h1>
-          <p class="subtitle">点一点、听一听、玩着把单词记住。</p>
+          <p class="subtitle">每天 5 张卡片，听、认、拼一遍，像闯关一样复习英语。</p>
         </section>
         <section class="scoreboard" aria-label="学习进度">
           <div><strong id="stars">0</strong><span>星星</span></div>
@@ -21,29 +21,58 @@
         </section>
       </header>
 
-      <section class="hero-board">
-        <div>
+      <section class="hero-board quest-lobby">
+        <div class="quest-copy">
           <p id="courseTheme" class="course-pill">动物与水果乐园</p>
           <h2 id="courseName">默认课程</h2>
-          <p class="hero-copy">今天先完成 5 张卡片，再去闯关拿奖励。</p>
+          <p class="hero-copy">跟着今天的小任务走：先认识单词，再听音选择，最后拼出来。</p>
+          <div class="quest-actions" aria-label="今日学习重点">
+            <span>🎧 听发音</span>
+            <span>🧩 拼单词</span>
+            <span>🏅 拿星星</span>
+          </div>
         </div>
-        <div class="mission-card">
-          <span>今日任务</span>
+        <div class="mission-card" aria-label="今日任务进度">
+          <span>今日星球任务</span>
           <strong id="todayCount">0 / 5</strong>
-          <small>每学会一张卡片就点亮一颗星。</small>
+          <div class="mission-progress" aria-hidden="true">
+            <i id="progressFill"></i>
+          </div>
+          <small id="missionHint">每学会一张卡片就点亮一颗星。</small>
         </div>
       </section>
 
+      <section class="study-path quest-map" aria-label="学习步骤">
+        <article>
+          <span>1</span>
+          <strong>看卡片</strong>
+          <p>点卡片听发音，翻面看例句。</p>
+        </article>
+        <article>
+          <span>2</span>
+          <strong>听声音</strong>
+          <p>听到单词后，选出正确图片。</p>
+        </article>
+        <article>
+          <span>3</span>
+          <strong>拼出来</strong>
+          <p>用字母块拼出刚学的单词。</p>
+        </article>
+      </section>
+
       <nav class="mode-tabs" aria-label="学习模式">
-        <button class="mode-tab active" data-mode="cards" type="button">单词乐园</button>
-        <button class="mode-tab" data-mode="choice" type="button">听音闯关</button>
-        <button class="mode-tab" data-mode="spell" type="button">拼写游戏</button>
+        <button class="mode-tab active" data-mode="cards" type="button"><span>01</span>单词乐园</button>
+        <button class="mode-tab" data-mode="choice" type="button"><span>02</span>听音闯关</button>
+        <button class="mode-tab" data-mode="spell" type="button"><span>03</span>拼写游戏</button>
       </nav>
 
       <section class="view active" id="cardsView">
         <div class="section-title">
-          <h2>单词卡片</h2>
-          <p>点击卡片听发音，翻到背面看例句。</p>
+          <div>
+            <p class="eyebrow">Sticker Cards</p>
+            <h2>单词贴纸册</h2>
+          </div>
+          <p><span id="cardCount">0</span> 张卡片待收集，点击卡片听发音，翻到背面看例句。</p>
         </div>
         <div class="cards-grid" id="cardsGrid"></div>
       </section>
@@ -52,7 +81,7 @@
         <div class="game-panel">
           <p class="round-label" id="choiceRound">第 1 题</p>
           <h2>听声音，找卡片</h2>
-          <button class="listen-button" id="choiceListen" type="button">🔊</button>
+          <button class="listen-button" id="choiceListen" type="button" aria-label="播放当前单词发音">🔊</button>
           <div class="choice-grid" id="choiceGrid"></div>
           <p class="feedback" id="choiceFeedback"></p>
         </div>
@@ -62,7 +91,7 @@
         <div class="game-panel">
           <p class="round-label" id="spellRound">第 1 题</p>
           <h2>听声音，拼单词</h2>
-          <button class="listen-button" id="spellListen" type="button">🔊</button>
+          <button class="listen-button" id="spellListen" type="button" aria-label="播放当前拼写单词发音">🔊</button>
           <div class="spell-answer" id="spellAnswer"></div>
           <div class="letters" id="letters"></div>
           <div class="game-actions">
